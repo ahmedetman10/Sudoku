@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku CSP Solver — AC-3 & Backtracking</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="brand">
+                <h1>Sudoku <span>CSP Solver</span></h1>
+                <p>Arc Consistency (AC-3) &amp; MAC Backtracking Visualizer</p>
+            </div>
+            <div class="mode-tabs" role="tablist">
+                <button class="tab-btn active" data-mode="mode1">Mode 1: AI Solver</button>
+                <button class="tab-btn" data-mode="mode2">Mode 2: Custom Board</button>
+                <button class="tab-btn" data-mode="bonus">Bonus: Interactive</button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Panel: Controls + 9x9 Board -->
+            <section class="card board-section">
+                <div class="controls-bar">
+                    <div class="control-group" id="difficulty-group">
+                        <select id="difficulty-select" aria-label="Difficulty">
+                            <option value="easy">Easy (35 holes)</option>
+                            <option value="intermediate" selected>Intermediate (46 holes)</option>
+                            <option value="hard">Hard (54 holes)</option>
+                        </select>
+                        <button id="btn-new-game" class="btn btn-primary">New Puzzle</button>
+                    </div>
+
+                    <div class="control-group hidden" id="mode2-group">
+                        <button id="btn-clear-board" class="btn btn-secondary">Clear Board</button>
+                        <button id="btn-validate-load" class="btn btn-primary">Validate &amp; Load</button>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="btn-undo" class="btn btn-secondary hidden">Undo</button>
+                        <button id="btn-solve" class="btn btn-accent">Solve with AI</button>
+                    </div>
+                </div>
+
+                <div class="speed-bar">
+                    <label for="speed-slider">Animation Speed: <span id="speed-label">25 ms</span></label>
+                    <input type="range" id="speed-slider" min="0" max="150" value="25" step="5" />
+                </div>
+
+                <div id="status-banner" class="status-banner info">
+                    Ready! Generate a puzzle or switch modes to begin.
+                </div>
+
+                <div class="board-wrapper">
+                    <div id="sudoku-grid" class="sudoku-grid"></div>
+                </div>
+
+                <div class="legend">
+                    <span><i class="dot fixed"></i> Initial Clue</span>
+                    <span><i class="dot ac3"></i> AC-3 Singleton</span>
+                    <span><i class="dot guess"></i> Backtrack Guess</span>
+                    <span><i class="dot conflict"></i> Violation</span>
+                </div>
+            </section>
+
+            <!-- Right Panel: Stats + AC-3 Log + Benchmark -->
+            <section class="side-panel">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <span class="stat-label">Solve Time</span>
+                        <strong id="stat-time">--</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">AC-3 Revisions</span>
+                        <strong id="stat-revisions">--</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Backtracking</span>
+                        <strong id="stat-bt">--</strong>
+                    </div>
+                </div>
+
+                <div class="card log-section">
+                    <div class="log-header">
+                        <h2>AC-3 Execution Log</h2>
+                        <div class="log-actions">
+                            <button id="btn-export-log" class="btn btn-sm btn-secondary" disabled>Export .txt</button>
+                            <button id="btn-benchmark" class="btn btn-sm btn-secondary">Run Benchmark</button>
+                        </div>
+                    </div>
+                    <div id="ac3-log" class="ac3-log">
+                        <div class="log-placeholder">Run the AI solver to inspect every AC-3 revision, domain reduction, and backtrack branch.</div>
+                    </div>
+                </div>
+
+                <!-- Benchmark Results Card (Hidden until run) -->
+                <div id="benchmark-card" class="card benchmark-card hidden">
+                    <div class="log-header">
+                        <h2>Difficulty Benchmark (Report Helper)</h2>
+                        <button id="btn-close-bench" class="btn btn-sm btn-secondary">Close</button>
+                    </div>
+                    <table class="bench-table">
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Avg Time (ms)</th>
+                                <th>Avg Revisions</th>
+                                <th>BT Runs</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bench-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

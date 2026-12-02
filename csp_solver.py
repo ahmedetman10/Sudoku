@@ -143,9 +143,16 @@ class SudokuCSPSolver:
                     return False
 
                 # re-queue all neighbors Xk of Xi (except Xj) since Xi's domain shrank
+                added_arcs: List[Arc] = []
                 for xk in self.neighbors[xi]:
                     if xk != xj:
-                        queue.append((xk, xi))
+                        arc = (xk, xi)
+                        queue.append(arc)
+                        added_arcs.append(arc)
+
+                # attach the newly queued arcs to the revise entry we just logged
+                if trace is not None and trace:
+                    trace[-1]["added_arcs"] = added_arcs
 
         return True
 
